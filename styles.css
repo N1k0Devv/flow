@@ -558,6 +558,19 @@ p {
   color: #cfcfcf;
 }
 
+.dl-note[data-note="linux"] {
+  display: none;
+}
+
+.hero-downloads[data-os="linux"] .dl-note[data-note="mac"] {
+  display: none;
+}
+
+.hero-downloads[data-os="linux"] .dl-note[data-note="linux"] {
+  display: block;
+  color: #cfcfcf;
+}
+
 .final-help {
   max-width: 620px;
   margin: 10px auto 0;
