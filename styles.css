@@ -2344,3 +2344,25 @@ kbd {
     animation: none;
   }
 }
+
+#hero-downloads { scroll-margin-top: 110px; }
+.hero-downloads .dl-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 610px);
+}
+.hero-downloads .dl-btn { min-width: 0; justify-content: center; padding: 0 8px; }
+.hero-downloads .dl-btn.is-primary {
+  grid-column: auto;
+  background: #00f58a;
+  border-color: #00f58a;
+  color: #080d10;
+  box-shadow: 0 5px 24px #00f58a20;
+}
+.hero-downloads .dl-btn.is-primary:hover { background: #65ffb9; }
+.hero-downloads:not([data-os="mac"]) .dl-note[data-note="mac"] { display: none; }
+@media (max-width: 650px) {
+  .hero-downloads .dl-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-downloads .dl-btn { gap: 7px; }
+  .hero-downloads .dl-btn i { font-size: 19px; }
+}
