@@ -102,8 +102,9 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100svh;
+  row-gap: 28px;
   padding: calc(var(--page-pad-y) * 2 + var(--header-h)) var(--page-pad-x) var(--page-pad-y);
   overflow: hidden;
 }
@@ -305,8 +306,7 @@ p {
 .hero {
   position: relative;
   z-index: 1;
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -388,8 +388,8 @@ p {
   letter-spacing: -0.04em;
   color: #fff;
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.18);
-  white-space: nowrap;
-  overflow: hidden;
+  text-wrap: balance;
+  flex: none;
   max-width: 100%;
 }
 
@@ -2229,8 +2229,8 @@ kbd {
 
   .headline {
     font-size: clamp(26px, 9.4vw, 56px);
-    line-height: 1.05;
-    letter-spacing: -0.08em;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
   }
 
   .stats {
@@ -2274,12 +2274,6 @@ kbd {
 @media (max-width: 420px) {
   .trust {
     --trust-size: 34px;
-  }
-
-  .headline {
-    font-size: clamp(24px, 9.6vw, 44px);
-    line-height: 1.04;
-    letter-spacing: -0.09em;
   }
 
   .trust-pill {
