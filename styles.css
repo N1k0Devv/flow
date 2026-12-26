@@ -136,6 +136,28 @@ p {
   z-index: 0;
 }
 
+@media (max-width: 720px), (max-height: 540px) {
+  .page .bg::after {
+    inset: 0;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 32%),
+      rgb(0 0 0 / 70%) 14%,
+      rgb(0 0 0 / 72%) 48%,
+      rgb(0 0 0 / 54%) 67%,
+      #000 97%
+    );
+  }
+
+  .hero .subhead.anim {
+    color: #f5f5f5;
+    animation-name: reveal;
+  }
+
+  .hero .dl-meta { color: #ddd; }
+}
+
 /* ── Header ─────────────────────────────────── */
 
 .header {
@@ -2330,6 +2352,8 @@ kbd {
   .subhead.anim {
     opacity: 0.8;
   }
+
+  .hero .subhead.anim { opacity: 1; }
 
   .headline {
     color: #fff;
