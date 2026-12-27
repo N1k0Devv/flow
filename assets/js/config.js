@@ -11,8 +11,8 @@ window.FLOW_SITE_CONFIG = {
       "highlights": [
         "Unlimited tasks & habits",
         "$2/mo Vector AI budget",
-        "Google Calendar sync",
-        "Cloud sync & analytics",
+        "Next best action",
+        "AI-powered insights",
         "Proactive check-ins"
       ]
     },
@@ -22,13 +22,14 @@ window.FLOW_SITE_CONFIG = {
       "apiBudgetMonthlyUsd": 6,
       "highlights": [
         "Everything in Pro",
-        "3× Vector AI usage",
+        "$6/mo Vector AI budget (3× Pro)",
         "Vector Most Capable model",
         "Mentor Council mode",
-        "Priority processing & support"
+        "Priority support"
       ]
     },
-    "trialDays": 3
+    "trialDays": 7,
+    "trialDailyMessages": 3
   },
   "paddlePriceIds": {
     "pro": {

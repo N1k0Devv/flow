@@ -126,17 +126,13 @@
                 <div>
                     <div id="plan-type" class="plan-badge">FLOW PRO</div>
                     <h1 class="order-title">Complete your upgrade</h1>
-                    <p style="color: var(--text-muted); line-height: 1.6;">Unlock the full power of Flow and reach peak performance with zero friction.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Keep everything in Free and add unlimited tasks, unlimited habits and daily access to Vector.</p>
                 </div>
 
                 <ul class="feature-list">
-                    <li class="feature-item"><span>&#x2713;</span> Unlimited Tasks &amp; Projects</li>
-                    <li class="feature-item"><span>&#x2713;</span> Advanced Analytics &amp; Insights</li>
-                    <li class="feature-item"><span>&#x2713;</span> Custom Focus &amp; Completion Sounds</li>
-                    <li class="feature-item"><span>&#x2713;</span> Google Calendar Sync</li>
-                    <li class="feature-item"><span>&#x2713;</span> Cloud Sync &amp; Backup</li>
-                    <li class="feature-item"><span>&#x2713;</span> Data Export</li>
-                    <li class="feature-item"><span>&#x2713;</span> All Future Pro Updates</li>
+                    <li class="feature-item"><span>&#x2713;</span> Next best action</li>
+                    <li class="feature-item"><span>&#x2713;</span> AI-powered insights</li>
+                    <li class="feature-item"><span>&#x2713;</span> Proactive check-ins</li>
                 </ul>
 
                 <div id="countdown-banner" style="margin-top: auto; padding: 20px; background: rgba(0,255,136,0.05); border: 1px dashed var(--accent-glow); border-radius: 20px; display: none;">
@@ -185,30 +181,17 @@
             const tierLabel = tier === 'pro_max' ? 'PRO MAX' : 'PRO';
             document.getElementById('plan-type').innerText = `FLOW ${tierLabel} ${plan.toUpperCase()}`;
 
-            const featuresByTier = {
-              pro: [
-                'Unlimited Tasks & Habits',
-                '$2/mo Vector AI budget',
-                'Google Calendar Sync',
-                'Cloud Sync & Analytics',
-                'Proactive AI Check-ins',
-                'Custom Focus Sounds',
-              ],
-              pro_max: [
-                'Everything in Pro',
-                '3× Vector AI usage',
-                'Vector Most Capable model',
-                'Mentor Council mode',
-                'Priority Processing & Support',
-                'All Future Pro Max Updates',
-              ],
-            };
             const featureList = document.querySelector('.feature-list');
-            const items = featuresByTier[tier] || featuresByTier.pro;
-            if (featureList) {
-              featureList.innerHTML = items.map((text) =>
-                `<li class="feature-item"><span>&#x2713;</span> ${text}</li>`,
-              ).join('');
+            const items = siteConfig.pricing?.[tier]?.highlights;
+            if (featureList && Array.isArray(items) && items.length) {
+              featureList.replaceChildren(...items.map((text) => {
+                const item = document.createElement('li');
+                item.className = 'feature-item';
+                const check = document.createElement('span');
+                check.textContent = '✓';
+                item.append(check, ' ' + text);
+                return item;
+              }));
             }
 
             if (plan === 'annual') { document.getElementById('plan-type').style.background = 'rgba(204, 136, 255, 0.15)'; document.getElementById('plan-type').style.color = '#cc88ff'; }

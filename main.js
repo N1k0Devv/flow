@@ -222,7 +222,7 @@
     setTimeout(() => {
       isLoginMode = login;
       authTitle.textContent = login ? 'Welcome Back' : 'Create Account';
-      authSubtitle.textContent = login ? 'Sign in to your Flow account' : 'Start your 3-day free Pro trial';
+      authSubtitle.textContent = login ? 'Sign in to your Flow account' : 'Create a free Flow account';
       authSubmit.textContent = login ? 'Sign In' : 'Sign Up';
       authSwitchText.textContent = login ? "Don't have an account?" : 'Already have an account?';
       authSwitchBtn.textContent = login ? 'Sign Up' : 'Sign In';
@@ -418,7 +418,7 @@
     const tierPrices = PADDLE_PRICE_IDS[tier] || PADDLE_PRICE_IDS.pro;
     const priceId = tierPrices[plan] || tierPrices.monthly;
     if (!priceId) {
-      showNotification('Pro Max checkout: start your 3-day free trial in the Flow app, or contact support@flowdaily.org.', 'info');
+      showNotification('Pro Max checkout is unavailable here. Open Flow to upgrade or contact support@flowdaily.org.', 'info');
       return;
     }
 
