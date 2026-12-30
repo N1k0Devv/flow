@@ -2393,3 +2393,21 @@ kbd {
   .hero-downloads .dl-text { font-size: 13px; }
   .hero-downloads .dl-text small { font-size: 10px; }
 }
+
+
+/* Product promo video */
+.promo-video {
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #07110c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+.promo-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #07110c;
+}
